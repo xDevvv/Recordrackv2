@@ -56,8 +56,10 @@ Route::get('/dev/reports', function (Request $request) {
         for ($i = 0; $i < $students; $i++) {
             $index = ($i + $id) % count($sizes);
             $gender = $genders[($i + $id) % count($genders)];
-            $rows[$index]['counts'][$gender]++;
-            $rows[$index]['total']++;
+            $row = $rows[$index];
+            $row['counts'][$gender]++;
+            $row['total']++;
+            $rows[$index] = $row;
         }
     }
 

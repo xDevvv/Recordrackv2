@@ -85,5 +85,8 @@ Route::get('/dev/break-ui/{screen}', function (Request $request, string $screen)
     };
 
     // Exercise controls against synthetic data without making network requests.
-    return Inertia::render($page, $props)->toResponse($request)->header('Content-Security-Policy', "connect-src 'none'; form-action 'none'");
+    $response = Inertia::render($page, $props)->toResponse($request);
+    $response->headers->set('Content-Security-Policy', "connect-src 'none'; form-action 'none'");
+
+    return $response;
 });

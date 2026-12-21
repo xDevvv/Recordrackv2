@@ -25,7 +25,7 @@ class CreateAdmin extends Command
                 $this->error($error);
             }
 
-return self::FAILURE;
+            return self::FAILURE;
         }
         try {
             User::create(compact('name', 'email', 'password') + ['role' => 'admin', 'approval_status' => 'approved', 'email_verified_at' => now()]);
